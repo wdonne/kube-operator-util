@@ -1,6 +1,6 @@
 [package]
 name = "kube-operator-util"
-version = "1.2.1"
+version = "1.2.2"
 edition = "2024"
 description = "Utilities for Kubernetes operators"
 homepage = "https://github.com/wdonne/kube-operator-util"
@@ -17,4 +17,4 @@ chrono = "0.4.45"
 k8s-openapi = { version = "0.28.0", features = ["v1_36"] }
 kube = { version = "4.2.0", features = ["runtime", "client"] }
 kube-core = "4.2.0"
-log = "0.4.33"
+log = "0.4.34"
