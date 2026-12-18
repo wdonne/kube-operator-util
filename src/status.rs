@@ -3,7 +3,7 @@
 //! has the predefined values `Healthy`, `Unhealthy` and `Unknown`. The field `phase` has the
 //! predefined values `Pending` and `Ready`. It is allowed to use other values for the fields.
 use crate::util::simple_patch_params;
-use chrono::{DateTime, SecondsFormat, Utc};
+use k8s_openapi::jiff::Timestamp;
 use kube::Api;
 use kube_core::ResourceExt;
 use kube_core::params::Patch;
@@ -112,7 +112,7 @@ pub fn next_status(current_status: Option<&Status>, error: Option<&str>) -> Stat
 }
 
 fn now() -> String {
-    Utc::now().to_rfc3339_opts(SecondsFormat::Millis, true)
+    Timestamp::now().to_string()
 }
 
 pub async fn patch_status<T>(
@@ -173,8 +173,8 @@ pub fn status() -> Status {
     }
 }
 
-fn timestamp(s: &str) -> Option<DateTime<Utc>> {
-    DateTime::parse_from_rfc3339(s).map(|o| o.to_utc()).ok()
+fn timestamp(s: &str) -> Option<Timestamp> {
+    s.parse().ok()
 }
 
 /// Creates a health object with the status `Unhealthy`.
@@ -292,7 +292,7 @@ impl Status {
     }
 
     /// Returns the timestamp of the last condition if it is ready.
-    pub fn last_success(&self) -> Option<DateTime<Utc>> {
+    pub fn last_success(&self) -> Option<Timestamp> {
         self.conditions
             .last()
             .filter(|c| c.ready())

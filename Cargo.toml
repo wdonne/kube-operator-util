@@ -1,20 +1,18 @@
 [package]
-name = "kube-operator-util"
-version = "1.2.3"
-edition = "2024"
 description = "Utilities for Kubernetes operators"
-homepage = "https://github.com/wdonne/kube-operator-util"
-repository = "https://github.com/wdonne/kube-operator-util"
-license = "BSD-2-Clause"
-readme = "README.md"
-keywords = ["kubernetes", "operator"]
+edition = "2024"
 exclude = ["*.iml"]
+keywords = ["kubernetes", "operator"]
+license = "BSD-2-Clause"
+name = "kube-operator-util"
+readme = "README.md"
+repository = "https://github.com/wdonne/kube-operator-util"
+version = "2.0.0"
 
 [dependencies]
-schemars = "1.2.3"
-serde = { version = "1.0.229", features = ["derive"] }
-chrono = "0.4.45"
 k8s-openapi = { version = "0.29.0", features = ["v1_37"] }
-kube = { version = "5.0.0", features = ["runtime", "client"] }
-kube-core = "5.0.0"
+kube = { version = "5.3.0", features = ["client", "runtime"] }
+kube-core = "5.3.0"
 log = "0.4.35"
+schemars = "1.2.3"
+serde = { version = "1.0.230", features = ["derive"] }
